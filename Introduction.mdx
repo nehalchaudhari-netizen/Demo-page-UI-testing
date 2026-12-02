@@ -1,0 +1,20 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Angular Material design system
+
+Components from the Figma **Angular Material Design Kit**, built with Angular Material and themed with the kit's tokens.
+
+| Storybook | Angular Material | Use it as |
+|---|---|---|
+| Components / mat-flat-button | `mat-flat-button` | `<ds-button label="Save" icon="star" />` |
+| Components / mat-form-field | `mat-form-field` + `matInput` | `<ds-form-field appearance="outline" label="Name" />` |
+| Components / mat-radio-button | `mat-radio-group` + `mat-radio-button` | `<ds-radio-group [options]="opts" [(value)]="v" />` |
+| Components / mat-checkbox | `mat-checkbox` | `<ds-checkbox label="Remember me" [(checked)]="c" />` |
+| Foundations / Tokens | `--mat-sys-*` CSS variables | `color: var(--mat-sys-primary)` |
+
+**Tokens** live in `src/styles/_figma-tokens.scss`. Each Figma variable `mat/sys/<name>` becomes `--mat-sys-<name>`,
+which every Angular Material component already reads, so changing a value there restyles all components.
+
+Hover, focus and pressed states are real: point at, tab to or click a component. Each component has an **All States** story laid out like its Figma page.
