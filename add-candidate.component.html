@@ -1,0 +1,54 @@
+<section class="page">
+  <header class="page-header">
+    <h1>Add candidate</h1>
+    <p>Enter the candidate's details. Fields marked * are required.</p>
+  </header>
+
+  @if (savedName()) {
+    <div class="banner" role="status">{{ savedName() }} has been added as a candidate.</div>
+  }
+
+  <form class="card" novalidate (submit)="onSubmit($event)">
+    <fieldset>
+      <legend>Personal details</legend>
+      <div class="grid">
+        <ds-form-field appearance="outline" label="First name" autocomplete="given-name" hint="" [required]="true"
+          [value]="model().firstName" (valueChange)="update('firstName', $event)" [error]="error('firstName')" />
+        <ds-form-field appearance="outline" label="Last name" autocomplete="family-name" hint="" [required]="true"
+          [value]="model().lastName" (valueChange)="update('lastName', $event)" [error]="error('lastName')" />
+        <ds-form-field appearance="outline" label="Email" type="email" autocomplete="email" hint="Used for interview invites" [required]="true"
+          [value]="model().email" (valueChange)="update('email', $event)" [error]="error('email')" />
+        <ds-form-field appearance="outline" label="Phone" type="tel" autocomplete="tel" hint="Include country code" [required]="true"
+          [value]="model().phone" (valueChange)="update('phone', $event)" [error]="error('phone')" />
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Job details</legend>
+      <div class="grid">
+        <ds-form-field appearance="outline" label="Position applied for" hint="" [required]="true"
+          [value]="model().position" (valueChange)="update('position', $event)" [error]="error('position')" />
+        <ds-form-field appearance="outline" label="Experience (years)" type="number" hint=""
+          [value]="model().experience" (valueChange)="update('experience', $event)" [error]="error('experience')" />
+        <ds-form-field appearance="outline" label="Current location" autocomplete="address-level2" hint="City, country"
+          [value]="model().location" (valueChange)="update('location', $event)" />
+      </div>
+
+      <p class="group-label" id="employment-type-label">Employment type</p>
+      <ds-radio-group [options]="employmentTypes" ariaLabel="Employment type"
+        [value]="model().employmentType" (valueChange)="update('employmentType', $event ?? 'full-time')" />
+    </fieldset>
+
+    <div class="consent">
+      <ds-checkbox label="The candidate agrees to their details being stored for recruitment"
+        [checked]="model().consent" (checkedChange)="update('consent', $event)" />
+      @if (error('consent')) {
+        <p class="field-error" role="alert">{{ error('consent') }}</p>
+      }
+    </div>
+
+    <div class="actions">
+      <ds-button type="submit" label="Add candidate" icon="person_add" />
+    </div>
+  </form>
+</section>
